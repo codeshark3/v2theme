@@ -1,0 +1,282 @@
+@use "../base/variables" as *;
+@use "wpcf7-fields" as wpcf7;
+
+// -----------------------------------------------------------------------------
+// Contact Hero Section
+// -----------------------------------------------------------------------------
+.contact-hero {
+  position: relative;
+  padding-top: 8rem;
+  padding-bottom: 5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  overflow: hidden;
+
+  @include respond-to('sm') { padding-left: 1.5rem; padding-right: 1.5rem; }
+  @include respond-to('lg') { padding-left: 2rem; padding-right: 2rem; }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, rgba(0, 47, 68, 0.05), rgba(0, 217, 255, 0.05), rgba(184, 245, 30, 0.05));
+    z-index: -10;
+  }
+
+  &__blur {
+    position: absolute;
+    width: 24rem;
+    height: 24rem;
+    border-radius: 9999px;
+    filter: blur(60px);
+    z-index: -10;
+
+    &--top {
+      top: 5rem;
+      right: 2.5rem;
+      background-color: rgba(0, 217, 255, 0.2); // accent/20
+    }
+
+    &--bottom {
+      bottom: 2.5rem;
+      left: 2.5rem;
+      background-color: rgba(184, 245, 30, 0.2); // secondary/20
+    }
+  }
+
+  &__container {
+    max-width: 64rem; // 5xl
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: rgba(0, 47, 68, 0.1); // primary/10
+    border: 1px solid rgba(0, 47, 68, 0.2); // primary/20
+    border-radius: 9999px;
+    margin-bottom: 1.5rem;
+
+    &-icon {
+      width: 1rem;
+      height: 1rem;
+      color: var(--color-primary);
+    }
+
+    &-text {
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-medium);
+      color: rgba(26, 26, 46, 0.8);
+    }
+  }
+
+  &__title {
+    font-size: 3rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-top: 0;
+
+    @include respond-to('md') { font-size: 3.75rem; }
+    @include respond-to('lg') { font-size: 4.5rem; }
+
+    &-highlight {
+      background: linear-gradient(to right, var(--color-accent), var(--color-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+
+  &__description {
+    font-size: 1.25rem;
+    color: rgba(26, 26, 46, 0.7);
+    max-width: 48rem; // 3xl
+    margin: 0 auto;
+
+    @include respond-to('md') { font-size: 1.5rem; }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Contact Info Section
+// -----------------------------------------------------------------------------
+.contact-info {
+  padding: 3rem 0;
+
+  &__container {
+    max-width: 80rem; // 7xl
+    margin: 0 auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    @include respond-to('sm') { padding-left: 1.5rem; padding-right: 1.5rem; }
+    @include respond-to('lg') { padding-left: 2rem; padding-right: 2rem; }
+  }
+
+  &__grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.info-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  &__icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-bottom: 1rem;
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    &--email { background: linear-gradient(to bottom right, var(--color-accent), var(--color-primary)); }
+    &--phone { background: linear-gradient(to bottom right, var(--color-secondary), var(--color-accent)); }
+    &--location { background: linear-gradient(to bottom right, var(--color-primary), var(--color-secondary)); }
+  }
+
+  &__title {
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 0.5rem;
+    margin-top: 0;
+  }
+
+  &__detail {
+    color: rgba(26, 26, 46, 0.7);
+    margin: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Contact Form Section
+// -----------------------------------------------------------------------------
+.contact-form-section {
+  padding-bottom: 5rem;
+
+  &__container {
+    max-width: 56rem; // 4xl
+    margin: 0 auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    @include respond-to('sm') { padding-left: 1.5rem; padding-right: 1.5rem; }
+    @include respond-to('lg') { padding-left: 2rem; padding-right: 2rem; }
+  }
+}
+
+.contact-form-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-3xl);
+  padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+  @include respond-to('md') {
+    padding: 3rem;
+  }
+
+  &__header {
+    margin-bottom: 2rem;
+  }
+
+  &__title {
+    font-size: 1.875rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 0.75rem;
+    margin-top: 0;
+
+    @include respond-to('md') { font-size: 2.25rem; }
+  }
+
+  &__subtitle {
+    color: rgba(26, 26, 46, 0.7);
+    margin: 0;
+  }
+
+  &__form {
+    @include wpcf7.v2theme-wpcf7-controls;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Contact Socials Section
+// -----------------------------------------------------------------------------
+.contact-socials {
+  padding-bottom: 5rem;
+
+  &__container {
+    max-width: 56rem; // 4xl
+    margin: 0 auto;
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    @include respond-to('sm') { padding-left: 1.5rem; padding-right: 1.5rem; }
+    @include respond-to('lg') { padding-left: 2rem; padding-right: 2rem; }
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 1.5rem;
+    margin-top: 0;
+  }
+
+  &__list {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+}
+
+.social-btn {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-foreground);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+    transform: scale(1.1);
+  }
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}

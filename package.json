@@ -1,0 +1,24 @@
+{
+  "name": "v2theme",
+  "version": "1.0.0",
+  "description": "WordPress theme built from Vite homepage",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "sass assets/scss/style.scss style.css --no-source-map",
+    "build:js": "terser assets/js/header-nav.js --compress --mangle --output assets/js/header-nav.min.js",
+    "build:plugin-js": "terser ../../plugins/cedisense-tools/assets/js/tbill-calculator.js --compress --mangle --output ../../plugins/cedisense-tools/assets/js/tbill-calculator.min.js && terser ../../plugins/cedisense-tools/assets/js/budget-calculator.js --compress --mangle --output ../../plugins/cedisense-tools/assets/js/budget-calculator.min.js",
+    "build": "npm run build:css && npm run build:js && npm run build:plugin-js",
+    "watch:css": "sass --watch assets/scss/style.scss style.css",
+    "watch:js": "chokidar \"assets/js/header-nav.js\" -c \"npm run build:js\"",
+    "watch:plugin-js": "chokidar \"../../plugins/cedisense-tools/assets/js/tbill-calculator.js\" \"../../plugins/cedisense-tools/assets/js/budget-calculator.js\" -c \"npm run build:plugin-js\"",
+    "watch": "npm-run-all --parallel watch:css watch:js watch:plugin-js"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "chokidar-cli": "^3.0.0",
+    "npm-run-all": "^4.1.5",
+    "sass": "^1.69.0",
+    "terser": "^5.44.0"
+  }
+}

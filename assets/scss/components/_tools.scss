@@ -1,0 +1,117 @@
+@use "../base/variables" as *;
+
+.tools-section {
+  padding: 5rem 0;
+  background-color: var(--color-background);
+}
+
+.tools-grid {
+  display: grid;
+  gap: 1.5rem;
+  
+  @include respond-to('md') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include respond-to('lg') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tool-card {
+  position: relative;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  overflow: hidden;
+
+  &:hover {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    transform: translateY(-0.5rem);
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+
+    &--budget {
+      background: linear-gradient(to bottom right, var(--color-accent), var(--color-primary));
+    }
+    &--savings {
+      background: linear-gradient(to bottom right, var(--color-secondary), var(--color-accent));
+    }
+    &--invest {
+      background: linear-gradient(to bottom right, var(--color-primary), var(--color-secondary));
+    }
+  }
+
+  &:hover &__bg {
+    opacity: 0.05;
+  }
+
+  &__icon {
+    position: relative;
+    z-index: 1;
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+
+    &--budget {
+      background: linear-gradient(to bottom right, var(--color-accent), var(--color-primary));
+    }
+    &--savings {
+      background: linear-gradient(to bottom right, var(--color-secondary), var(--color-accent));
+    }
+    &--invest {
+      background: linear-gradient(to bottom right, var(--color-primary), var(--color-secondary));
+    }
+
+    svg {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  &:hover &__icon {
+    transform: scale(1.1);
+  }
+
+  &__title {
+    position: relative;
+    z-index: 1;
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 0.75rem;
+    margin-top: 0;
+  }
+
+  &__description {
+    position: relative;
+    z-index: 1;
+    color: rgba(26, 26, 46, 0.7);
+    margin-bottom: 1.5rem;
+  }
+
+  &__link {
+    position: relative;
+    z-index: 1;
+    font-weight: var(--font-weight-medium);
+  }
+  
+  &:hover &__link {
+    background-color: rgba(0, 47, 68, 0.1);
+    color: var(--color-primary);
+  }
+}

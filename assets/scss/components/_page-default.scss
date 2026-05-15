@@ -1,0 +1,220 @@
+@use "../base/variables" as *;
+@use "wpcf7-fields" as wpcf7;
+
+.page-default {
+  max-width: 72rem;
+  margin-inline: auto;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  overflow: hidden;
+
+  &__header {
+    margin-bottom: 2rem;
+  }
+
+  &__title {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    line-height: 1.2;
+  }
+
+  &__content {
+    color: var(--color-card-foreground);
+    --wp--style--global--content-size: 100%;
+    --wp--style--global--wide-size: 100%;
+
+    &.is-layout-constrained,
+    .is-layout-constrained {
+      max-width: none;
+    }
+
+    :where(.is-layout-constrained) > * {
+      max-width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    > *:first-child {
+      margin-top: 0;
+    }
+
+    @include wpcf7.v2theme-wpcf7-controls;
+  }
+
+  &__pages {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+  }
+
+  &__enquiries {
+    margin-top: 2.5rem;
+    overflow: hidden;
+  }
+
+  &__enquiries-inner {
+    padding: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(
+      135deg,
+      rgba(0, 47, 68, 0.04) 0%,
+      rgba(0, 217, 255, 0.06) 45%,
+      rgba(184, 245, 30, 0.08) 100%
+    );
+  }
+
+  &__enquiries-head {
+    text-align: center;
+    margin-bottom: 1.75rem;
+  }
+
+  &__enquiries-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    margin-bottom: 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 47, 68, 0.15);
+    background: rgba(255, 255, 255, 0.75);
+    font-size: 0.8rem;
+    font-weight: var(--font-weight-medium);
+    color: rgba(26, 26, 46, 0.8);
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+      color: var(--color-primary);
+    }
+  }
+
+  &__enquiries-title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+  }
+
+  &__enquiries-text {
+    margin: 0 auto;
+    max-width: 36rem;
+    color: rgba(26, 26, 46, 0.75);
+    line-height: 1.6;
+  }
+
+  &__enquiries-grid {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+
+    @include respond-to('sm') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__enquiries-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background: var(--color-card);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 47, 68, 0.2);
+      box-shadow: 0 16px 32px -20px rgba(0, 47, 68, 0.45);
+    }
+  }
+
+  &__enquiries-card-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    margin-bottom: 0.35rem;
+
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    &--email {
+      background: linear-gradient(to bottom right, var(--color-accent), var(--color-primary));
+    }
+
+    &--form {
+      background: linear-gradient(to bottom right, var(--color-secondary), var(--color-accent));
+    }
+  }
+
+  &__enquiries-card-label {
+    font-size: 0.8rem;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+  }
+
+  &__enquiries-card-value {
+    font-size: 1rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    line-height: 1.35;
+  }
+
+  &__enquiries-social {
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(0, 47, 68, 0.1);
+    text-align: center;
+  }
+
+  &__enquiries-social-label {
+    margin: 0 0 0.85rem;
+    font-size: 0.85rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &__enquiries-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  &__enquiries-social-link {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-card);
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+    svg {
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+
+    &:hover {
+      background: var(--color-primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+  }
+}

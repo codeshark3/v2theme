@@ -1,0 +1,75 @@
+@use "../base/variables" as *;
+
+.final-cta {
+  position: relative;
+  padding: 5rem 0;
+  overflow: hidden;
+  background: linear-gradient(to bottom right, var(--color-primary), rgba(0, 47, 68, 0.8));
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, rgba(0, 217, 255, 0.1), rgba(184, 245, 30, 0.1));
+    z-index: 0;
+  }
+
+  &__blur {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(3rem);
+    z-index: 0;
+
+    &--top {
+      top: 2.5rem;
+      right: 2.5rem;
+      width: 18rem;
+      height: 18rem;
+      background-color: rgba(184, 245, 30, 0.2); // secondary/20
+    }
+
+    &--bottom {
+      bottom: 2.5rem;
+      left: 2.5rem;
+      width: 24rem;
+      height: 24rem;
+      background-color: rgba(0, 217, 255, 0.2); // accent/20
+    }
+  }
+
+  &__container {
+    position: relative;
+    z-index: 10;
+    max-width: 56rem; // 4xl
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  &__title {
+    font-size: 2.25rem;
+    font-weight: var(--font-weight-bold);
+    color: white;
+    margin-bottom: 1.5rem;
+    margin-top: 0;
+
+    @include respond-to('md') {
+      font-size: 3rem;
+    }
+    @include respond-to('lg') {
+      font-size: 3.75rem;
+    }
+  }
+
+  &__description {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &__button {
+    font-size: 1.125rem;
+    padding: 1.5rem 2rem;
+  }
+}

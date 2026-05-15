@@ -1,0 +1,25 @@
+/*
+Theme Name: CediSense V2
+Description: WordPress theme converted from Vite
+Author: Antigravity
+Version: 1.0.0
+Text Domain: v2theme
+*/
+
+@use "base/variables";
+@use "base/base";
+
+@use "components/header";
+@use "components/hero";
+@use "components/trust-strip";
+@use "components/tools";
+@use "components/tbill";
+@use "components/how-it-works";
+@use "components/articles";
+@use "components/article-detail";
+@use "components/page-default";
+@use "components/about";
+@use "components/contact";
+@use "components/convertkit-modal";
+@use "components/final-cta";
+@use "components/footer";

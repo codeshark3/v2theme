@@ -1,0 +1,489 @@
+@use "../base/variables" as *;
+
+// -----------------------------------------------------------------------------
+// About Hero Section
+// -----------------------------------------------------------------------------
+.about-hero {
+  position: relative;
+  padding-top: 8rem;
+  padding-bottom: 5rem;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, rgba(0, 47, 68, 0.05), rgba(0, 217, 255, 0.05), rgba(184, 245, 30, 0.05));
+    z-index: -10;
+  }
+
+  &__blur {
+    position: absolute;
+    width: 24rem;
+    height: 24rem;
+    border-radius: 9999px;
+    filter: blur(60px);
+    z-index: -10;
+
+    &--top {
+      top: 5rem;
+      right: 2.5rem;
+      background-color: rgba(0, 217, 255, 0.2); // accent/20
+    }
+
+    &--bottom {
+      bottom: 2.5rem;
+      left: 2.5rem;
+      background-color: rgba(184, 245, 30, 0.2); // secondary/20
+    }
+  }
+
+  &__container {
+    max-width: 64rem; // 5xl
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: rgba(0, 47, 68, 0.1); // primary/10
+    border: 1px solid rgba(0, 47, 68, 0.2); // primary/20
+    border-radius: 9999px;
+    margin-bottom: 1.5rem;
+
+    &-icon {
+      width: 1rem;
+      height: 1rem;
+      color: var(--color-primary);
+    }
+
+    &-text {
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-medium);
+      color: rgba(26, 26, 46, 0.8);
+    }
+  }
+
+  &__title {
+    font-size: 3rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-top: 0;
+
+    @include respond-to('md') { font-size: 3.75rem; }
+    @include respond-to('lg') { font-size: 4.5rem; }
+  }
+
+  &__description {
+    font-size: 1.25rem;
+    color: rgba(26, 26, 46, 0.7);
+    max-width: 48rem; // 3xl
+    margin: 0 auto;
+
+    @include respond-to('md') { font-size: 1.5rem; }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Our Story Section
+// -----------------------------------------------------------------------------
+.about-story {
+  padding: 5rem 0;
+  background-color: var(--color-background);
+
+  &__grid {
+    display: grid;
+    gap: 4rem;
+    align-items: center;
+
+    @include respond-to('lg') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__title {
+    font-size: 2.25rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 1.5rem;
+    margin-top: 0;
+
+    @include respond-to('md') { font-size: 3rem; }
+  }
+
+  &__text {
+    font-size: 1.125rem;
+    color: rgba(26, 26, 46, 0.7);
+    line-height: 1.75;
+    
+    p {
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__highlight {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-foreground) !important;
+  }
+
+  &__visual {
+    position: relative;
+  }
+
+  &__image-wrapper {
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    position: relative;
+    z-index: 10;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__blur {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(40px);
+    z-index: 0;
+
+    &--primary {
+      width: 8rem;
+      height: 8rem;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background-color: var(--color-secondary);
+      opacity: 0.5;
+    }
+
+    &--secondary {
+      width: 10rem;
+      height: 10rem;
+      top: -1.5rem;
+      left: -1.5rem;
+      background-color: var(--color-accent);
+      opacity: 0.3;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Our Values Section
+// -----------------------------------------------------------------------------
+.about-values {
+  padding: 5rem 0;
+  background: linear-gradient(to bottom, rgba(232, 238, 242, 0.3), var(--color-background));
+
+  &__grid {
+    display: grid;
+    gap: 2rem;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.value-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  &__icon {
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-bottom: 1.5rem;
+
+    svg {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    &--heart {
+      background: linear-gradient(to bottom right, var(--color-secondary), var(--color-accent));
+    }
+    &--lightbulb {
+      background: linear-gradient(to bottom right, var(--color-accent), var(--color-primary));
+    }
+    &--shield {
+      background: linear-gradient(to bottom right, var(--color-primary), var(--color-secondary));
+    }
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 0.75rem;
+    margin-top: 0;
+  }
+
+  &__description {
+    color: rgba(26, 26, 46, 0.7);
+    margin: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Meet the Team Section
+// -----------------------------------------------------------------------------
+.about-team {
+  padding: 5rem 0;
+  background-color: var(--color-background);
+
+  &__grid {
+    display: grid;
+    gap: 2rem;
+
+    @include respond-to('md') { grid-template-columns: repeat(2, 1fr); }
+    @include respond-to('lg') { grid-template-columns: repeat(4, 1fr); }
+  }
+}
+
+.team-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    transform: translateY(-0.5rem);
+  }
+
+  &__image-wrapper {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: var(--color-muted);
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+
+    .team-card:hover & {
+      transform: scale(1.05);
+    }
+  }
+
+  &__content {
+    padding: 1.5rem;
+  }
+
+  &__name {
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 0.25rem;
+    margin-top: 0;
+  }
+
+  &__role {
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+    margin-top: 0;
+  }
+
+  &__bio {
+    font-size: 0.875rem;
+    color: rgba(26, 26, 46, 0.7);
+    margin-bottom: 1rem;
+  }
+
+  &__socials {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  &__social-link {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    background-color: var(--color-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(26, 26, 46, 0.7);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: rgba(0, 47, 68, 0.1); // primary/10
+      color: var(--color-primary);
+    }
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Our Impact Section
+// -----------------------------------------------------------------------------
+.about-impact {
+  padding: 5rem 0;
+  background: linear-gradient(to bottom right, var(--color-primary), rgba(0, 47, 68, 0.8));
+  position: relative;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, rgba(0, 217, 255, 0.1), rgba(184, 245, 30, 0.1));
+  }
+
+  &__blur {
+    position: absolute;
+    width: 24rem;
+    height: 24rem;
+    border-radius: 9999px;
+    filter: blur(60px);
+
+    &--primary {
+      top: 2.5rem;
+      right: 2.5rem;
+      background-color: rgba(184, 245, 30, 0.2);
+    }
+  }
+
+  &__container {
+    position: relative;
+    z-index: 10;
+  }
+
+  &__header {
+    margin-bottom: 3rem;
+  }
+
+  &__title {
+    font-size: 2.25rem;
+    font-weight: var(--font-weight-bold);
+    color: white;
+    margin-bottom: 1rem;
+    margin-top: 0;
+
+    @include respond-to('md') { font-size: 3rem; }
+  }
+
+  &__description {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+
+    @include respond-to('lg') { grid-template-columns: repeat(4, 1fr); }
+  }
+}
+
+.impact-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(184, 245, 30, 0.4);
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.25), rgba(184, 245, 30, 0.25));
+    color: #b8f51e;
+
+    svg {
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+  }
+
+  &__eyebrow {
+    font-size: 0.8rem;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(184, 245, 30, 0.9);
+  }
+
+  &__label {
+    font-size: 1.35rem;
+    font-weight: var(--font-weight-bold);
+    color: white;
+    line-height: 1.25;
+
+    @include respond-to('md') { font-size: 1.5rem; }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// CTA Section
+// -----------------------------------------------------------------------------
+.about-cta {
+  padding: 5rem 0;
+  background-color: var(--color-background);
+
+  &__container {
+    max-width: 56rem; // 4xl
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-size: 2.25rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 1.5rem;
+    margin-top: 0;
+
+    @include respond-to('md') { font-size: 3rem; }
+  }
+
+  &__description {
+    font-size: 1.25rem;
+    color: rgba(26, 26, 46, 0.7);
+    margin-bottom: 2rem;
+  }
+}

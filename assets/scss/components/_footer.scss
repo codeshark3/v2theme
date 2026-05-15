@@ -1,0 +1,153 @@
+@use "../base/variables" as *;
+
+.site-footer {
+  background-color: var(--color-primary);
+  color: white;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+
+  &__grid {
+    display: grid;
+    gap: 3rem;
+    margin-bottom: 3rem;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @include respond-to('lg') {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+
+  &__brand-col {
+    @include respond-to('lg') {
+      grid-column: span 2;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  &__logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(to bottom right, var(--color-accent), var(--color-secondary));
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: var(--font-weight-bold);
+    font-size: 1.25rem;
+  }
+
+  &__logo-text {
+    font-weight: var(--font-weight-bold);
+    font-size: 1.5rem;
+  }
+
+  &__description {
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 24rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__socials {
+    display: flex;
+    gap: 1rem;
+  }
+
+  &__social-link {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+
+  &__nav-title {
+    font-weight: var(--font-weight-bold);
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+    margin-top: 0;
+  }
+
+  &__nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    a, button {
+      color: rgba(255, 255, 255, 0.7);
+      transition: color 0.3s ease;
+      font-size: 1rem;
+      &:hover {
+        color: white;
+      }
+    }
+  }
+
+  &__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+
+    @include respond-to('md') {
+      flex-direction: row;
+    }
+  }
+
+  &__copyright {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  &__legal-links {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.875rem;
+
+    a {
+      color: rgba(255, 255, 255, 0.6);
+      &:hover {
+        color: white;
+      }
+    }
+  }
+
+  .cs-site-disclaimer {
+    width: 100%;
+    margin: 0;
+    order: 3;
+    padding-top: 0.25rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+}

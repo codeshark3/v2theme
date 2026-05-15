@@ -1,0 +1,95 @@
+@use "../base/variables" as *;
+
+.how-it-works-section {
+  padding: 5rem 0;
+  background: linear-gradient(to bottom, rgba(232, 238, 242, 0.3), var(--color-background));
+}
+
+.steps-grid {
+  display: grid;
+  gap: 2rem;
+
+  @include respond-to('md') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.step-card {
+  position: relative;
+
+  &__line {
+    display: none;
+    position: absolute;
+    top: 4rem; // 16 * 0.25rem
+    left: 60%;
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(to right, var(--color-accent), transparent);
+    z-index: 0;
+
+    @include respond-to('md') {
+      display: block;
+    }
+  }
+
+  &__inner {
+    position: relative;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    transition: box-shadow 0.3s ease;
+    z-index: 1;
+    overflow: hidden;
+
+    &:hover {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+  }
+
+  &__number {
+    position: absolute;
+    top: -1rem;
+    right: -1rem;
+    font-size: 6rem; // 96px
+    font-weight: var(--font-weight-bold);
+    color: var(--color-muted);
+    line-height: 1;
+    z-index: 0;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 10;
+  }
+
+  &__icon {
+    width: 5rem;
+    height: 5rem;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(to bottom right, var(--color-accent), var(--color-primary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-bottom: 1.5rem;
+
+    svg {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 0.75rem;
+    margin-top: 0;
+  }
+
+  &__description {
+    color: rgba(26, 26, 46, 0.7);
+    margin: 0;
+  }
+}

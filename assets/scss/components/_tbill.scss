@@ -1,0 +1,276 @@
+@use "../base/variables" as *;
+
+// -----------------------------------------------------------------------------
+// T-Bill Hero Section
+// -----------------------------------------------------------------------------
+.tbill-hero {
+  position: relative;
+  padding-top: 8rem;
+  padding-bottom: 5rem;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, rgba(0, 47, 68, 0.05), rgba(0, 217, 255, 0.05), rgba(184, 245, 30, 0.05));
+    z-index: -10;
+  }
+
+  &__blur {
+    position: absolute;
+    width: 24rem;
+    height: 24rem;
+    border-radius: 9999px;
+    filter: blur(60px);
+    z-index: -10;
+
+    &--top {
+      top: 5rem;
+      right: 2.5rem;
+      background-color: rgba(0, 217, 255, 0.2); // accent/20
+    }
+
+    &--bottom {
+      bottom: 2.5rem;
+      left: 2.5rem;
+      background-color: rgba(184, 245, 30, 0.2); // secondary/20
+    }
+  }
+
+  &__container {
+    max-width: 64rem; // 5xl
+    text-align: center;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: rgba(0, 47, 68, 0.1); // primary/10
+    border: 1px solid rgba(0, 47, 68, 0.2); // primary/20
+    border-radius: 9999px;
+    margin-bottom: 1.5rem;
+
+    &-icon {
+      width: 1rem;
+      height: 1rem;
+      color: var(--color-primary);
+    }
+
+    &-text {
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-medium);
+      color: rgba(26, 26, 46, 0.8);
+    }
+  }
+
+  &__title {
+    font-size: 3rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-top: 0;
+
+    @include respond-to('md') { font-size: 3.75rem; }
+    @include respond-to('lg') { font-size: 4.5rem; }
+
+    &-highlight {
+      background: linear-gradient(to right, var(--color-accent), var(--color-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+
+  &__description {
+    font-size: 1.25rem;
+    color: rgba(26, 26, 46, 0.7);
+    max-width: 48rem; // 3xl
+    margin: 0 auto;
+
+    @include respond-to('md') { font-size: 1.5rem; }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// T-Bill Calculator Section
+// -----------------------------------------------------------------------------
+.tbill-calculator {
+  padding-bottom: 5rem;
+
+  &__container {
+    max-width: 72rem;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 2rem;
+
+    @include respond-to('lg') {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+
+.tbill-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: 2rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+
+  &__header {
+    margin-bottom: 2rem;
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 0.5rem;
+    margin-top: 0;
+  }
+
+  &__subtitle {
+    color: rgba(26, 26, 46, 0.7);
+    margin: 0;
+  }
+}
+
+// Form Elements
+.tbill-form {
+  &__group {
+    margin-bottom: 1.5rem;
+  }
+
+  &__label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    margin-bottom: 0.5rem;
+  }
+
+  &__input,
+  &__select {
+    width: 100%;
+    height: 3rem;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0 1rem;
+    font-size: 1rem;
+    color: var(--color-foreground);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-family: inherit;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 4px rgba(0, 47, 68, 0.1);
+    }
+  }
+
+  &__submit {
+    margin-top: 1rem;
+    height: 3rem;
+  }
+}
+
+// Results Box
+.tbill-results {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(to bottom right, rgba(0, 217, 255, 0.05), rgba(184, 245, 30, 0.05));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0, 47, 68, 0.05);
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    &:first-child {
+      padding-top: 0;
+    }
+  }
+
+  &__label {
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium);
+    color: rgba(26, 26, 46, 0.8);
+  }
+
+  &__value {
+    font-size: 1rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+
+    &--highlight {
+      color: var(--color-primary);
+      font-size: 1.125rem;
+    }
+  }
+}
+
+// Table
+.tbill-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-background);
+}
+
+.tbill-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+
+  th, td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  th {
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+    background-color: rgba(232, 238, 242, 0.5); // muted/50
+    white-space: nowrap;
+  }
+
+  td {
+    font-size: 0.95rem;
+    color: rgba(26, 26, 46, 0.8);
+  }
+
+  tbody tr {
+    transition: background-color 0.2s ease;
+    
+    &:last-child td {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background-color: rgba(0, 217, 255, 0.05);
+    }
+  }
+}
+
+.text-right { text-align: right; }
+.font-medium { font-weight: var(--font-weight-medium); }
+.text-muted { color: rgba(26, 26, 46, 0.5); }
+.mt-4 { margin-top: 1rem; }
+.ml-2 { margin-left: 0.5rem; }

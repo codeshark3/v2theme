@@ -1,0 +1,63 @@
+@use "sass:map";
+
+:root {
+  // Colors
+  --color-background: #fafbfc;
+  --color-foreground: #1a1a2e;
+  --color-card: #ffffff;
+  --color-card-foreground: #1a1a2e;
+  --color-primary: #002f44;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #b8f51e;
+  --color-secondary-foreground: #002f44;
+  --color-muted: #e8eef2;
+  --color-muted-foreground: #64748b;
+  --color-accent: #00d9ff;
+  --color-accent-foreground: #ffffff;
+  --color-border: rgba(0, 47, 68, 0.1);
+
+  // Typography
+  --font-family-base: "Inter", system-ui, -apple-system, sans-serif;
+  --font-size-base: 16px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 600;
+  --font-weight-bold: 700;
+
+  // Spacing & Border Radius
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 3rem;
+
+  // Z-index
+  --z-index-header: 50;
+  --z-index-modal: 100;
+}
+
+// Media Query Breakpoints
+$breakpoints: (
+  'sm': '640px',
+  'md': '768px',
+  'lg': '1024px',
+  'xl': '1280px',
+  '2xl': '1536px'
+);
+
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+}
+
+// Same shell as `.budget-card` (hero) — use for matching elevated panels.
+@mixin elevated-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(4px);
+}
