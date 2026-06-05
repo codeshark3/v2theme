@@ -317,7 +317,7 @@ function v2theme_render_sources_meta_box( $post ) {
 					</label>
 				</p>
 				<p><button type="button" class="button-link-delete v2theme-source-remove"><?php esc_html_e( 'Remove source', 'v2theme' ); ?></button></p>
-			</motion>
+			</div>
 		<?php endforeach; ?>
 	</div>
 	<p><button type="button" class="button" id="v2theme-source-add"><?php esc_html_e( 'Add source', 'v2theme' ); ?></button></p>

@@ -32,6 +32,16 @@ add_action(
 			$version,
 			true
 		);
+
+		if ( is_singular( 'post' ) ) {
+			wp_enqueue_script(
+				'v2theme-article-share',
+				get_template_directory_uri() . '/assets/js/article-share.js',
+				array(),
+				$version,
+				true
+			);
+		}
 	}
 );
 

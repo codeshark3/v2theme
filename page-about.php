@@ -14,15 +14,15 @@ get_header(); ?>
     <div class="about-hero__container container">
         <div class="about-hero__badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="about-hero__badge-icon"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-            <span class="about-hero__badge-text">Our Mission</span>
+            <span class="about-hero__badge-text">Why this exists</span>
         </div>
 
         <h1 class="about-hero__title">
-            Making money <span class="text-gradient">simple</span> for every Ghanaian
+            Money shouldn't be this <span class="text-gradient">confusing</span>
         </h1>
 
         <p class="about-hero__description">
-            We believe financial knowledge shouldn't be complicated or exclusive. Everyone deserves the tools and insights to make better money decisions.
+            I built CediSense because the financial advice I kept finding online wasn't written for me, or for anyone I knew growing up.
         </p>
     </div>
 </section>
@@ -32,26 +32,26 @@ get_header(); ?>
     <div class="about-story__container container">
         <div class="about-story__grid">
             <div class="about-story__content">
-                <h2 class="about-story__title">Our Story</h2>
+                <h2 class="about-story__title">Why I started this</h2>
                 <div class="about-story__text prose">
                     <p>
-                         At CediSense we noticed a pattern: young Ghanaians were earning good money but struggling to manage it effectively.
+                        For a while, things were going well. Good money was coming in, and my spending grew to match it, which felt fine at the time because it always does. But I had no real framework for managing any of it, and I definitely had no plan for building anything lasting. I was just earning and spending, and hoping the two would somehow sort themselves out.
                     </p>
                     <p>
-                        The problem wasn't a lack of resources. There were plenty of finance apps and websites. But they were either too complex, filled with jargon, or built for Western markets that didn't understand Ghana's unique financial landscape.
+                        When they inevitably didn't, I decided to teach myself. I started reading, running numbers, and learning how local investments actually work: T-bills, fixed deposits, how susu fits in, and what inflation is quietly doing to money sitting in a savings account. The more I learned, the more I realised how much of this information existed but was either buried in jargon or written for someone in a completely different country with a completely different financial reality.
                     </p>
                     <p>
-                        So we built something different. CediSense is designed specifically for Ghanaians, with tools that understand local banks, T-Bills, susu systems, and the real challenges young professionals face every day.
+                        There's a Twi saying: <em>Obi nnim a, obi kyerɛ</em>, which translates to "if someone does not know, someone teaches." That's what CediSense is. I'm building the financial knowledge I had to go looking for, and putting it somewhere young Ghanaians can actually find it. My goal is to build generational wealth for myself, and to show others the way at the same time.
                     </p>
                     <p class="about-story__highlight">
-                        Our goal is to help young Ghanaians take control of their money and build better financial futures.
+                        We provide clear and honest information for Ghanaians who want to do better with their money, ensuring everything is free of jargon and unnecessary assumptions.
                     </p>
                 </div>
             </div>
 
             <div class="about-story__visual">
                 <div class="about-story__image-wrapper">
-                    <img src="https://images.unsplash.com/photo-1653565685001-92267a18233a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHw0fHxhZnJpY2FuJTIweW91bmclMjBwcm9mZXNzaW9uYWxzJTIwdGVhbSUyMG9mZmljZXxlbnwxfHx8fDE3NzczODY4Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="CediSense team" class="about-story__image">
+                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/about-founder-faceless-multiscreen-generic.png" alt="CediSense founder" class="about-story__image">
                 </div>
                 <div class="about-story__blur about-story__blur--primary"></div>
                 <div class="about-story__blur about-story__blur--secondary"></div>
@@ -64,9 +64,9 @@ get_header(); ?>
 <section class="about-values">
     <div class="about-values__container container">
         <div class="section-header text-center">
-            <h2 class="section-header__title">Our Values</h2>
+            <h2 class="section-header__title">What I believe</h2>
             <p class="section-header__description">
-                The principles that guide everything we do
+                Three things that shape every tool and article on this site
             </p>
         </div>
 
@@ -76,8 +76,8 @@ get_header(); ?>
                 <div class="value-card__icon value-card__icon--heart">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
                 </div>
-                <h3 class="value-card__title">Made for Ghanaians</h3>
-                <p class="value-card__description">We understand the unique financial challenges facing young Ghanaians. Our tools and content are built specifically for you.</p>
+                <h3 class="value-card__title">Context is everything</h3>
+                <p class="value-card__description">Generic money advice ignores the things that actually shape your finances here: transaction fees, family obligations, local investment options, inflation running ahead of your savings rate. CediSense is built around the Ghanaian reality, not someone else's.</p>
             </div>
 
             <!-- Value 2 -->
@@ -85,8 +85,8 @@ get_header(); ?>
                 <div class="value-card__icon value-card__icon--lightbulb">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
                 </div>
-                <h3 class="value-card__title">Simple &amp; Clear</h3>
-                <p class="value-card__description">No jargon, no confusion. We break down complex financial concepts into plain language anyone can understand.</p>
+                <h3 class="value-card__title">Plain language, always</h3>
+                <p class="value-card__description">If I can't explain something in plain language, I haven't understood it well enough yet. Every guide, tool, and article here is written so that someone encountering the topic for the first time can actually follow it and come away knowing what to do next.</p>
             </div>
 
             <!-- Value 3 -->
@@ -94,8 +94,8 @@ get_header(); ?>
                 <div class="value-card__icon value-card__icon--shield">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </div>
-                <h3 class="value-card__title">Trust &amp; Transparency</h3>
-                <p class="value-card__description">Your trust matters. We're transparent about how our tools work and never hide information behind paywalls.</p>
+                <h3 class="value-card__title">Empowering Education</h3>
+                <p class="value-card__description">CediSense gives you the information to make your own decisions instead of making them for you. Everything here is educational and serves as a foundation for your choices. I would rather give you the full picture and let you think than oversimplify in a way that costs you.</p>
             </div>
         </div>
     </div>
@@ -245,13 +245,13 @@ Meet the Team Section   (Will add this back in later)
 <section class="about-cta">
     <div class="about-cta__container container text-center">
         <h2 class="about-cta__title">
-            Join us on this journey
+            Start with one good decision
         </h2>
         <p class="about-cta__description">
-            Together, we're building a financially empowered Ghana, one person at a time.
+            Pick a tool, read a guide, run the numbers on something you've been putting off. That's all it takes to begin.
         </p>
         <a class="btn btn--primary btn--lg" href="#" data-open-cedisense-lead>
-            Get Started for Free
+            Join the Newsletter Waitlist
         </a>
     </div>
 </section>

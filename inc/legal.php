@@ -37,66 +37,6 @@ function v2theme_get_enquiries_email() {
 }
 
 /**
- * Social profiles for enquiries/footer-style blocks.
- *
- * @return array<int, array<string, string>>
- */
-function v2theme_get_social_links() {
-	return apply_filters(
-		'v2theme_social_links',
-		array(
-			array(
-				'label' => __( 'Facebook', 'v2theme' ),
-				'url'   => '#',
-			),
-			array(
-				'label' => __( 'Twitter', 'v2theme' ),
-				'url'   => '#',
-			),
-			array(
-				'label' => __( 'Instagram', 'v2theme' ),
-				'url'   => '#',
-			),
-			array(
-				'label' => __( 'LinkedIn', 'v2theme' ),
-				'url'   => '#',
-			),
-		)
-	);
-}
-
-/**
- * Render a social icon SVG by network name.
- *
- * @param string $network Network key.
- * @return void
- */
-function v2theme_render_social_icon_svg( $network ) {
-	switch ( $network ) {
-		case 'Facebook':
-			?>
-			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-			<?php
-			break;
-		case 'Twitter':
-			?>
-			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
-			<?php
-			break;
-		case 'Instagram':
-			?>
-			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-			<?php
-			break;
-		case 'LinkedIn':
-			?>
-			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-			<?php
-			break;
-	}
-}
-
-/**
  * Render contact-for-enquiries block on legal pages.
  *
  * @return void
@@ -108,7 +48,6 @@ function v2theme_render_legal_enquiries_block() {
 	if ( $contact_page instanceof WP_Post ) {
 		$contact_url = get_permalink( $contact_page );
 	}
-	$social_links = v2theme_get_social_links();
 	?>
 	<aside class="page-default__enquiries" aria-labelledby="page-enquiries-title">
 		<div class="page-default__enquiries-inner">
@@ -140,24 +79,17 @@ function v2theme_render_legal_enquiries_block() {
 				</a>
 			</div>
 
-			<?php if ( ! empty( $social_links ) ) : ?>
+			<?php if ( v2theme_has_social_links() ) : ?>
 				<div class="page-default__enquiries-social">
 					<p class="page-default__enquiries-social-label"><?php esc_html_e( 'Follow CediSense', 'v2theme' ); ?></p>
-					<div class="page-default__enquiries-social-links">
-						<?php foreach ( $social_links as $social ) : ?>
-							<?php if ( empty( $social['url'] ) || empty( $social['label'] ) ) : ?>
-								<?php continue; ?>
-							<?php endif; ?>
-							<a
-								class="page-default__enquiries-social-link"
-								href="<?php echo esc_url( $social['url'] ); ?>"
-								aria-label="<?php echo esc_attr( $social['label'] ); ?>"
-								<?php echo ( 0 === strpos( $social['url'], '#' ) ) ? '' : 'target="_blank" rel="noopener noreferrer"'; ?>
-							>
-								<?php v2theme_render_social_icon_svg( $social['label'] ); ?>
-							</a>
-						<?php endforeach; ?>
-					</div>
+					<?php
+					v2theme_render_social_links(
+						array(
+							'wrapper_class' => 'page-default__enquiries-social-links',
+							'link_class'    => 'page-default__enquiries-social-link',
+						)
+					);
+					?>
 				</div>
 			<?php endif; ?>
 		</div>

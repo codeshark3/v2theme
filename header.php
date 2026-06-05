@@ -12,11 +12,25 @@
     <div class="site-header__container container">
         <div class="site-header__inner">
             <!-- Logo -->
-            <a href="<?php echo esc_url(home_url('/')); ?>" class="site-header__brand">
-                <div class="site-header__logo-icon">
-                    <span>C</span>
-                </div>
-                <span class="site-header__logo-text">CediSense</span>
+            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-header__brand" rel="home">
+                <?php if ( has_custom_logo() ) : ?>
+                    <?php
+                    echo wp_get_attachment_image(
+                        get_theme_mod( 'custom_logo' ),
+                        'full',
+                        false,
+                        array(
+                            'class' => 'site-header__logo-img',
+                            'alt'   => get_bloginfo( 'name' ),
+                        )
+                    );
+                    ?>
+                <?php else : ?>
+                    <div class="site-header__logo-icon">
+                        <span>C</span>
+                    </div>
+                <?php endif; ?>
+                <span class="site-header__logo-text">Cedisense</span>
             </a>
 
             <!-- Desktop Nav -->
@@ -33,7 +47,7 @@
                     )
                 );
                 ?>
-                <a href="#" class="btn btn--primary" data-open-cedisense-lead>Get Started</a>
+                <a href="#" class="btn btn--primary" data-open-cedisense-lead>Join the waitlist</a>
             </nav>
 
             <!-- Mobile Menu Toggle -->
@@ -63,7 +77,7 @@
                 )
             );
             ?>
-            <a href="#" class="btn btn--primary btn--full" data-open-cedisense-lead>Get Started</a>
+            <a href="#" class="btn btn--primary btn--full" data-open-cedisense-lead>Join the waitlist</a>
         </div>
     </div>
 

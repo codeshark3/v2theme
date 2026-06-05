@@ -16,6 +16,15 @@ add_action(
 		add_theme_support( 'post-thumbnails' );
 		add_theme_support( 'editor-styles' );
 		add_theme_support( 'align-wide' );
+		add_theme_support(
+			'custom-logo',
+			array(
+				'height'      => 60,
+				'width'       => 200,
+				'flex-height' => true,
+				'flex-width'  => true,
+			)
+		);
 		add_editor_style( 'style.css' );
 		register_nav_menus(
 			array(

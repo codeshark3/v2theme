@@ -216,9 +216,23 @@ Text Domain: v2theme
   height: 4rem;
 }
 .site-header__brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  text-decoration: none;
+  color: inherit;
+}
+.site-header__brand:hover, .site-header__brand:focus-visible {
+  text-decoration: none;
+}
+.site-header__logo-img {
+  height: 2.75rem;
+  width: 3rem;
+  object-fit: cover;
+  object-position: left center;
+  display: block;
+  flex-shrink: 0;
+  align-self: center;
 }
 .site-header__logo-icon {
   width: 2rem;
@@ -234,9 +248,15 @@ Text Domain: v2theme
 }
 .site-header__logo-text {
   font-weight: var(--font-weight-bold);
-  font-size: 1.25rem;
-  color: var(--color-foreground);
+  font-size: 1.75rem;
+  color: var(--color-primary);
   letter-spacing: -0.025em;
+  line-height: 1;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  transform: translateY(0.125rem);
 }
 .site-header__nav {
   display: none;
@@ -1883,7 +1903,13 @@ Text Domain: v2theme
   font-size: 1.5rem;
   font-weight: var(--font-weight-bold);
   color: var(--color-foreground);
-  margin-bottom: 2rem;
+  margin-bottom: 0.5rem;
+}
+.article-detail__share-text {
+  margin: 0 0 1.5rem;
+  color: var(--color-muted-foreground);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 .article-detail__share-buttons {
   display: flex;
@@ -3115,6 +3141,69 @@ Text Domain: v2theme
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
+.article-detail__inline-cta {
+  margin: 3rem 0;
+  border-radius: var(--radius-xl, 1.5rem);
+  background: var(--color-card, #ffffff);
+  box-shadow: 0 10px 30px -10px rgba(0, 47, 68, 0.08);
+  border: 1px solid var(--color-border, rgba(0, 47, 68, 0.1));
+  overflow: hidden;
+}
+
+.article-detail__inline-cta-inner {
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 2rem;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .article-detail__inline-cta-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3rem;
+    gap: 3rem;
+  }
+}
+.article-detail__inline-cta-content {
+  flex: 1;
+}
+
+.article-detail__inline-cta-eyebrow {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold, 700);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary, #002f44);
+  margin: 0 0 0.5rem;
+  display: inline-block;
+  background: rgba(184, 245, 30, 0.3);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.article-detail__inline-cta-title {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--color-foreground, #1a1a2e);
+  margin: 0 0 0.75rem;
+  line-height: 1.25;
+}
+
+.article-detail__inline-cta-subtitle {
+  font-size: 1rem;
+  color: var(--color-muted-foreground, #64748b);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.article-detail__inline-cta-form {
+  flex: 1;
+  width: 100%;
+  max-width: 400px;
+}
+
 /*
 Theme Name: CediSense V2
 Description: WordPress theme converted from Vite
@@ -3230,6 +3319,15 @@ Text Domain: v2theme
   gap: 0.5rem;
   margin-bottom: 1rem;
 }
+.site-footer__brand .custom-logo-link {
+  display: flex;
+  align-items: center;
+}
+.site-footer__brand .custom-logo {
+  height: 2.5rem;
+  width: auto;
+  display: block;
+}
 .site-footer__logo-icon {
   width: 2.5rem;
   height: 2.5rem;
@@ -3327,7 +3425,7 @@ Text Domain: v2theme
 }
 .site-footer .cs-site-disclaimer {
   width: 100%;
-  margin: 0;
+  margin-top: 0.5rem;
   order: 3;
   padding-top: 0.25rem;
   color: rgba(255, 255, 255, 0.65);
@@ -3335,5 +3433,3 @@ Text Domain: v2theme
   line-height: 1.5;
   text-align: center;
 }
-
-/*# sourceMappingURL=style.css.map */

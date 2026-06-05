@@ -18,9 +18,26 @@
   }
 
   &__brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    text-decoration: none;
+    color: inherit;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: none;
+    }
+  }
+
+  &__logo-img {
+    height: 2.75rem;
+    width: 3rem;
+    object-fit: cover;
+    object-position: left center;
+    display: block;
+    flex-shrink: 0;
+    align-self: center;
   }
 
   &__logo-icon {
@@ -38,9 +55,15 @@
 
   &__logo-text {
     font-weight: var(--font-weight-bold);
-    font-size: 1.25rem;
-    color: var(--color-foreground);
+    font-size: 1.75rem;
+    color: var(--color-primary);
     letter-spacing: -0.025em;
+    line-height: 1;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    height: 2.75rem;
+    transform: translateY(0.125rem);
   }
 
   &__nav {

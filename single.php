@@ -3,7 +3,10 @@
  * The template for displaying all single posts
  */
 
-get_header(); ?>
+get_header();
+
+$share_data = v2theme_get_article_share_data();
+?>
 
 <article class="article-detail">
     <div class="article-detail__container container">
@@ -47,7 +50,14 @@ get_header(); ?>
                         <button class="btn btn--ghost" aria-label="Bookmark">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
                         </button>
-                        <button class="btn btn--ghost" aria-label="Share">
+                        <button
+                            type="button"
+                            class="btn btn--ghost"
+                            aria-label="<?php esc_attr_e( 'Share', 'v2theme' ); ?>"
+                            data-article-share-trigger
+                            data-share-url="<?php echo esc_url( $share_data['url'] ); ?>"
+                            data-share-title="<?php echo esc_attr( $share_data['title'] ); ?>"
+                        >
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
                         </button>
                     </div>
@@ -68,22 +78,19 @@ get_header(); ?>
                 the_content();
             endwhile;
             ?>
-            
-            <!-- Tip Box Example (Would normally be a block pattern or custom block) -->
-            <!--
-            <div class="article-detail__tip">
-                <p class="article-detail__tip-title">💡 Pro Tip:</p>
-                <p class="article-detail__tip-text">Set aside 10 minutes every evening...</p>
-            </div>
-            -->
+        </div>
 
-            <!-- Bottom Line Example -->
-            <!--
-            <div class="article-detail__bottom-line">
-                <h3 class="article-detail__bottom-line-title">The Bottom Line</h3>
-                <p class="article-detail__bottom-line-text">Saving money isn't about depriving yourself...</p>
+        <div class="article-detail__inline-cta">
+            <div class="article-detail__inline-cta-inner">
+                <div class="article-detail__inline-cta-content">
+                    <p class="article-detail__inline-cta-eyebrow">Newsletter waitlist</p>
+                    <h2 class="article-detail__inline-cta-title">Join the CediSense Newsletter Waitlist</h2>
+                    <p class="article-detail__inline-cta-subtitle">Be first to hear when we launch tools, articles, and updates built for young Ghanaians.</p>
+                </div>
+                <div class="article-detail__inline-cta-form">
+                    <?php echo do_shortcode( '[cedisense_lead_form]' ); ?>
+                </div>
             </div>
-            -->
         </div>
 
         <?php
@@ -127,22 +134,10 @@ get_header(); ?>
             </section>
         <?php endif; ?>
 
-        <div class="article-detail__share-section">
-            <h3 class="article-detail__share-title">Share this article</h3>
-            <div class="article-detail__share-buttons">
-                <button class="btn btn--outline article-detail__share-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                    Facebook
-                </button>
-                <button class="btn btn--outline article-detail__share-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
-                    Twitter
-                </button>
-                <button class="btn btn--outline article-detail__share-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                    LinkedIn
-                </button>
-            </div>
+        <div class="article-detail__share-section" id="article-share">
+            <h3 class="article-detail__share-title"><?php esc_html_e( 'Share this article', 'v2theme' ); ?></h3>
+            <p class="article-detail__share-text"><?php esc_html_e( 'Found this helpful? Please share it with someone who might benefit.', 'v2theme' ); ?></p>
+            <?php v2theme_render_article_share_buttons(); ?>
         </div>
 
         <?php if ( false ) : // Temporarily hidden author box. ?>
@@ -183,10 +178,11 @@ get_header(); ?>
                 <?php if ( $related_query->have_posts() ) : ?>
                     <?php while ( $related_query->have_posts() ) : $related_query->the_post(); ?>
                         <?php
-                        $related_content  = (string) get_post_field( 'post_content', get_the_ID() );
-                        $related_excerpt  = has_excerpt() ? get_the_excerpt() : wp_trim_words( wp_strip_all_tags( $related_content ), 16 );
-                        $related_words    = str_word_count( wp_strip_all_tags( $related_content ) );
+                        $related_content   = (string) get_post_field( 'post_content', get_the_ID() );
+                        $related_excerpt   = has_excerpt() ? get_the_excerpt() : wp_trim_words( wp_strip_all_tags( $related_content ), 16 );
+                        $related_words     = str_word_count( wp_strip_all_tags( $related_content ) );
                         $related_read_mins = max( 1, (int) ceil( $related_words / 200 ) );
+                        $related_badge     = v2theme_get_article_card_badge();
                         ?>
                         <article class="article-card group">
                             <div class="article-card__image-wrapper">
@@ -206,7 +202,8 @@ get_header(); ?>
                                     <?php else : ?>
                                         <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'%3E%3Crect width='1200' height='675' fill='%23e5edf2'/%3E%3C/svg%3E" alt="<?php echo esc_attr( get_the_title() ?: __( 'Article image', 'v2theme' ) ); ?>" class="article-card__image" loading="lazy" decoding="async">
                                     <?php endif; ?>
-                                    <div class="article-card__overlay"></div>
+                                    <div class="article-card__overlay" aria-hidden="true"></div>
+                                    <div class="article-card__badge <?php echo esc_attr( $related_badge['badge_class'] ); ?>" aria-hidden="true"><?php echo esc_html( $related_badge['term_name'] ); ?></div>
                                 </a>
                             </div>
                             <div class="article-card__content">

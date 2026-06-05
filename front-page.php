@@ -29,12 +29,12 @@ get_header(); ?>
 
                 <div class="hero-section__actions">
                     <a class="btn btn--primary btn--lg group" href="#" data-open-cedisense-lead>
-                        Get Your Free Budget Plan
+                        Join the waitlist
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
-                    <button class="btn btn--outline btn--lg">
+                    <a class="btn btn--outline btn--lg" href="<?php echo esc_url( home_url( '/tools/' ) ); ?>">
                         Explore Tools
-                    </button>
+                    </a>
                 </div>
             </div>
 
@@ -342,7 +342,7 @@ get_header(); ?>
             Join thousands of Ghanaians making smarter financial decisions with CediSense
         </p>
         <a class="btn btn--white btn--lg group final-cta__button" href="#" data-open-cedisense-lead>
-            Start Free
+            Join the Newsletter Waitlist
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
     </div>

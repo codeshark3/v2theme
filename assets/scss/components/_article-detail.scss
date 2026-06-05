@@ -338,7 +338,14 @@
     font-size: 1.5rem;
     font-weight: var(--font-weight-bold);
     color: var(--color-foreground);
-    margin-bottom: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &__share-text {
+    margin: 0 0 1.5rem;
+    color: var(--color-muted-foreground);
+    font-size: 1rem;
+    line-height: 1.5;
   }
 
   &__share-buttons {
